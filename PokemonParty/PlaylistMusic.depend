@@ -1,8 +1,11 @@
 # depslib dependency file v1.0
-1795176658 source:c:\users\dean akmal\onedrive\documents\strukutdata(tp)\playlistmusic\main.cpp
-	<iostream>
+1798213826 source:c:\users\nelse\onedrive\dokumen\tugas telyu\sem 3\struktur data\tubes strukdat\tubes_strukturdata\pokemonparty\main.cpp
 	"MLL.h"
 
-1795176975 c:\users\dean akmal\onedrive\documents\strukutdata(tp)\playlistmusic\mll.h
+1798213627 c:\users\nelse\onedrive\dokumen\tugas telyu\sem 3\struktur data\tubes strukdat\tubes_strukturdata\pokemonparty\mll.h
 	<iostream>
+	<string>
+
+1798213926 source:c:\users\nelse\onedrive\dokumen\tugas telyu\sem 3\struktur data\tubes strukdat\tubes_strukturdata\pokemonparty\mll.cpp
+	"MLL.h"
 

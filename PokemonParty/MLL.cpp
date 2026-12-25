@@ -25,7 +25,7 @@ int countPlayer(ListPlayer L) {
         jumlahPlayer++;
         p = p->next;
     }
-    return jumlahPlayer
+    return jumlahPlayer;
 }
 
 int countPokemon(adrPlayer p) {
@@ -98,7 +98,7 @@ adrPlayer searchPlayer(ListPlayer L, string nama) {
 }
 
 adrPokemon searchPokemon(adrPlayer p, string nama) {
-    adrPokemon q = p->nextPokemon;
+    adrPokemon q = p->party.first;
     while (q != NULL) {
         if (q->info.nama == nama) {
             return q;
@@ -109,7 +109,7 @@ adrPokemon searchPokemon(adrPlayer p, string nama) {
 }
 
 void deletePokemon(adrPlayer p, string nama) {
-    adrPokemon q = findPokemon(p, nama);
+    adrPokemon q = searchPokemon(p, nama);
     if (q != NULL) {
         if (q->prev != NULL) {
             q->prev->next = q->next;
@@ -127,8 +127,14 @@ void deletePokemon(adrPlayer p, string nama) {
     }
 }
 
+void deleteAllPokemon(adrPlayer p) {
+    while (p->party.first != NULL) {
+        deletePokemon(p, p->party.first->info.nama);
+    }
+}
+
 void deletePlayer(ListPlayer &L, string nama) {
-    adrPlayer p = findPlayer(L, nama);
+    adrPlayer p = searchPlayer(L, nama);
     if (p != NULL) {
         deleteAllPokemon(p);
         if (p->prev != NULL) {
@@ -143,6 +149,12 @@ void deletePlayer(ListPlayer &L, string nama) {
         }
         p->next = NULL;
         p->prev = NULL;
+    }
+}
+
+void deleteAllPlayer(ListPlayer &L) {
+    while (L.first != NULL) {
+        deletePlayer(L, L.first->info.nama);
     }
 }
 

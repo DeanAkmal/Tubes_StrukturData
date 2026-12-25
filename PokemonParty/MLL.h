@@ -18,6 +18,15 @@ struct infotypePokemon {
     int level;
 };
 
+struct ListPlayer {
+    adrPlayer first;
+    adrPlayer last;
+};
+
+struct ListPokemon {
+    adrPokemon first;
+    adrPokemon last;
+};
 
 struct elmPlayer {
     infotypePlayer info;
@@ -30,16 +39,6 @@ struct elmPokemon {
     infotypePokemon info;
     adrPokemon next;
     adrPokemon prev;
-};
-
-struct ListPlayer {
-    adrPlayer first;
-    adrPlayer last;
-};
-
-struct ListPokemon {
-    adrPokemon first;
-    adrPokemon last;
 };
 
 void createListPlayer(ListPlayer &L);

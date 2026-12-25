@@ -1,0 +1,8 @@
+# depslib dependency file v1.0
+1795176658 source:c:\users\dean akmal\onedrive\documents\strukutdata(tp)\playlistmusic\main.cpp
+	<iostream>
+	"MLL.h"
+
+1795176975 c:\users\dean akmal\onedrive\documents\strukutdata(tp)\playlistmusic\mll.h
+	<iostream>
+

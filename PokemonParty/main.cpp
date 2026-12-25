@@ -1,4 +1,4 @@
-#include "MLLh"
+#include "MLL.h"
 
 int main() {
     ListPlayer L;
@@ -27,7 +27,7 @@ int main() {
             cout << "Rank        : ";
             getline(cin, rank);
 
-            if (findPlayer(L, nama) != NULL) {
+            if (searchPlayer(L, nama) != NULL) {
                 cout << "Player sudah ada!" << endl;
             } else {
                 addPlayer(L, createPlayer(nama, rank));
@@ -37,7 +37,7 @@ int main() {
             string namaPlayer;
             cout << "Nama player : ";
             getline(cin, namaPlayer);
-            adrPlayer p = findPlayer(L, namaPlayer);
+            adrPlayer p = searchPlayer(L, namaPlayer);
 
             if (p == NULL) {
                 cout << "Player tidak ditemukan." << endl;
@@ -57,7 +57,7 @@ int main() {
 
                 if (level < 1 || level > 100) {
                     cout << "Level harus angka 1-100." << endl;
-                } else if (findPokemon(p, nama) != NULL) {
+                } else if (searchPokemon(p, nama) != NULL) {
                     cout << "Pokemon sudah ada di party!" << endl;
                 } else {
                     addPokemon(p, createPokemon(nama, tipe, level));
@@ -68,7 +68,7 @@ int main() {
             string nama;
             cout << "Nama player : ";
             getline(cin, nama);
-            adrPlayer p = findPlayer(L, nama);
+            adrPlayer p = searchPlayer(L, nama);
 
             if (p == NULL) {
                 cout << "Player tidak ditemukan." << endl;
@@ -82,7 +82,7 @@ int main() {
             getline(cin, namaPlayer);
             cout << "Nama pokemon : ";
             getline(cin, nama);
-            adrPokemon q = findPokemon(findPlayer(L, namaPlayer), nama);
+            adrPokemon q = searchPokemon(searchPlayer(L, namaPlayer), nama);
 
             if (q == NULL) {
                 cout << "Player atau Pokemon tidak ditemukan." << endl;
@@ -96,7 +96,7 @@ int main() {
             string namaPlayer;
             cout << "Nama player : ";
             getline(cin, namaPlayer);
-            adrPlayer p = findPlayer(L, namaPlayer);
+            adrPlayer p = searchPlayer(L, namaPlayer);
 
             if (p == NULL) {
                 cout << "Player tidak ditemukan." << endl;
@@ -104,10 +104,11 @@ int main() {
                 string nama;
                 cout << "Nama pokemon : ";
                 getline(cin, nama);
-                if (deletePokemon(p, nama)) {
-                    cout << "Pokemon dihapus." << endl;
-                } else {
+                if (searchPokemon(p, nama) == NULL) {
                     cout << "Pokemon tidak ada di party." << endl;
+                } else {
+                    deletePokemon(p, nama);
+                    cout << "Pokemon dihapus." << endl;
                 }
             } else if (pilihan == "7") {
                 deletePlayer(L, namaPlayer);
