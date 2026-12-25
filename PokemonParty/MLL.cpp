@@ -1,6 +1,11 @@
-#include "mll.h"
+#include "MLL.h"
 
 void createListPlayer(ListPlayer &L) {
+    L.first = NULL;
+    L.last = NULL;
+}
+
+void createListPokemon(ListPokemon &L) {
     L.first = NULL;
     L.last = NULL;
 }
@@ -9,21 +14,43 @@ bool isEmptyPlayer(ListPlayer L) {
     return L.first == NULL;
 }
 
-bool isEmptyPokemon(adrPlayer p) {
-    return p->nextPokemon == NULL;
+bool isEmptyPokemon(ListPokemon L) {
+    return L.first == NULL;
 }
 
-adrPlayer createElemenPlayer(string nama, string rank) {
+int countPlayer(ListPlayer L) {
+    int jumlahPlayer = 0;
+    adrPlayer p = L.first;
+    while(p != NULL) {
+        jumlahPlayer++;
+        p = p->next;
+    }
+    return jumlahPlayer
+}
+
+int countPokemon(adrPlayer p) {
+    int jumlahPokemon = 0;
+    if(p != NULL) {
+        adrPokemon q = p->party.first;
+        while(q != NULL) {
+            jumlahPokemon++;
+            q = q->next;
+        }
+    }
+    return jumlahPokemon;
+}
+
+adrPlayer createPlayer(string nama, string rank) {
     adrPlayer p = new elmPlayer;
     p->info.nama = nama;
     p->info.rank = rank;
-    p->nextPokemon = NULL;
+    createListPokemon(p->party);
     p->next = NULL;
     p->prev = NULL;
     return p;
 }
 
-adrPokemon createElemenPokemon(string nama, string tipe, int level) {
+adrPokemon createPokemon(string nama, string tipe, int level) {
     adrPokemon q = new elmPokemon;
     q->info.nama = nama;
     q->info.tipe = tipe;
@@ -46,23 +73,25 @@ void addPlayer(ListPlayer &L, adrPlayer p) {
 }
 
 // insert last Pokemon ke party milik Player p
-void addPokemon(adrPlayer &p, adrPokemon q) {
-    if (isEmptyPokemon(p)) {
-        p->nextPokemon = q;
-    } else {
-        adrPokemon t = p->nextPokemon;
-        while (t->next != NULL) {
-            t = t->next;
+void addPokemon(adrPlayer p, adrPokemon q) {
+    if(p != NULL && q != NULL) {
+        if(isEmptyPokemon(p->party)) {
+            p->party.first = q;
+            p->party.last = q;
+        } else {
+            q->prev = p->party.last;
+            p->party.last->next = q;
+            p->party.last = q;
         }
-        t->next = q;
-        q->prev = t;
     }
 }
 
 adrPlayer searchPlayer(ListPlayer L, string nama) {
     adrPlayer p = L.first;
     while (p != NULL) {
-        if (p->info.nama == nama) return p;
+        if (p->info.nama == nama) {
+            return p;
+        }
         p = p->next;
     }
     return NULL;
@@ -71,23 +100,87 @@ adrPlayer searchPlayer(ListPlayer L, string nama) {
 adrPokemon searchPokemon(adrPlayer p, string nama) {
     adrPokemon q = p->nextPokemon;
     while (q != NULL) {
-        if (q->info.nama == nama) return q;
+        if (q->info.nama == nama) {
+            return q;
+        }
         q = q->next;
     }
     return NULL;
 }
 
-void displayList(ListPlayer L) {
-    adrPlayer p = L.first;
-    while (p != NULL) {
-        cout << "Player: " << p->info.nama << " (Rank: " << p->info.rank << ")" << endl;
-        adrPokemon q = p->nextPokemon;
-        if (q == NULL) cout << "  (party kosong)" << endl;
-        while (q != NULL) {
-            cout << "  - " << q->info.nama << " | " << q->info.tipe
-                 << " | Lv." << q->info.level << endl;
-            q = q->next;
+void deletePokemon(adrPlayer p, string nama) {
+    adrPokemon q = findPokemon(p, nama);
+    if (q != NULL) {
+        if (q->prev != NULL) {
+            q->prev->next = q->next;
+        } else {
+            p->party.first = q->next;
         }
+
+        if (q->next != NULL) {
+            q->next->prev = q->prev;
+        } else {
+            p->party.last = q->prev;
+        }
+        q->next = NULL;
+        q->prev = NULL;
+    }
+}
+
+void deletePlayer(ListPlayer &L, string nama) {
+    adrPlayer p = findPlayer(L, nama);
+    if (p != NULL) {
+        deleteAllPokemon(p);
+        if (p->prev != NULL) {
+            p->prev->next = p->next;
+        } else {
+            L.first = p->next;
+        }
+        if (p->next != NULL) {
+            p->next->prev = p->prev;
+        } else {
+            L.last = p->prev;
+        }
+        p->next = NULL;
+        p->prev = NULL;
+    }
+}
+
+void printPlayer(ListPlayer L) {
+    if(isEmptyPlayer(L)) {
+        cout << "Data Player Masih Kosong!" << endl;
+    }
+    adrPlayer p = L.first;
+    while(p != NULL) {
+        cout << "Player: " << p->info.nama << " (Rank: " << p->info.rank << ")" << endl;
+        p = p->next;
+    }
+}
+
+void printPokemon(adrPlayer p) {
+    if(p == NULL) {
+        cout << "Player Tidak Ditemukan!" << endl;
+    } else {
+        if(isEmptyPokemon(p->party)) {
+            cout << "Party Player (" << p->info.nama  << ") Kosong!" << endl;
+        } else {
+            adrPokemon q = p->party.first;
+            while(q != NULL) {
+                cout << " - " << q->info.nama << " | " << q->info.tipe << " | Lvl. " << q->info.level << endl;
+                q = q->next;
+            }
+        }
+    }
+}
+
+void printAll(ListPlayer L) {
+    if(isEmptyPlayer(L)) {
+        cout << "Data Masih Kosong." << endl;
+    }
+    adrPlayer p = L.first;
+    while(p != NULL) {
+        cout << "Player: " << p->info.nama << " (Rank: " << p->info.rank << ")" << endl;
+        printPokemon(p);
         p = p->next;
     }
 }
