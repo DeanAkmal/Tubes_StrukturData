@@ -64,4 +64,8 @@ void printPlayer(ListPlayer L);
 void printPokemon(adrPlayer p);
 void printAll(ListPlayer L);
 
+
+void tradePokemon(adrPlayer p1, string nama1, adrPlayer p2, string nama2);
+void sortPokemonByLevel(adrPlayer p);
+
 #endif // MLL_H_INCLUDED
