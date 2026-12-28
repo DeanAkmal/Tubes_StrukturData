@@ -33,98 +33,110 @@ int main() {
 
     string pilihan;
     while (pilihan != "0") {
-        cout << "\n===== POKEMON PARTY =====" << endl;
-        cout << "1. Tambah Player" << endl;
-        cout << "2. Tambah Pokemon" << endl;
-        cout << "3. Cari Player" << endl;
-        cout << "4. Cari Pokemon" << endl;
-        cout << "5. Tampilkan Semua Data" << endl;
-        cout << "6. Hapus Pokemon" << endl;
-        cout << "7. Hapus Player" << endl;
-        cout << "8. Tampilkan Daftar Player" << endl;
-        cout << "9. Tampilkan Pokemon Milik Player" << endl;
-        cout << "10. Trade Pokemon" << endl;
-        cout << "11. Urutkan Pokemon (Level Tertinggi)" << endl;
-        cout << "0. Keluar" << endl;
-        cout << "Pilihan: ";
+        cout << "=====================================================" << endl;
+        cout << "                                                     " << endl;
+        cout << "       _____   ____   _____ _  ________ _______      " << endl;
+        cout << "      |  __ \\ / __ \\ / ____| |/ /  ____|__   __|     " << endl;
+        cout << "      | |__) | |  | | |    | ' /| |__     | |        " << endl;
+        cout << "      |  ___/| |  | | |    |  < |  __|    | |        " << endl;
+        cout << "      | |    | |__| | |____| . \\| |____   | |        " << endl;
+        cout << "      |_|     \\____/ \\_____|_|\\_\\______|  |_|        " << endl;
+        cout << "                                                     " << endl;
+        cout << "                                                     " << endl;
+        cout << "                POKEMON PARTY MANAGER             " << endl;
+        cout << "                                                   " << endl;
+        cout << "=====================================================" << endl;
+        cout << "[1] Tambah Player" << endl;
+        cout << "[2] Tambah Pokemon" << endl;
+        cout << "[3] Cari Player" << endl;
+        cout << "[4] Cari Pokemon" << endl;
+        cout << "[5] Tampilkan Semua Data" << endl;
+        cout << "[6] Hapus Pokemon" << endl;
+        cout << "[7] Hapus Player" << endl;
+        cout << "[8] Tampilkan Daftar Player" << endl;
+        cout << "[9] Tampilkan Pokemon Milik Player" << endl;
+        cout << "[10] Trade Pokemon" << endl;
+        cout << "[11] Urutkan Pokemon (Level Tertinggi)" << endl;
+        cout << "[0] Keluar" << endl;
+        cout << "-> Pilihan [0-11]: ";
         if (!getline(cin, pilihan)) {
-            break; // berhenti jika input habis
+            break;
         }
 
         if (pilihan == "1") {
             string nama, rank;
-            cout << "Nama player : ";
+            cout << "-> Nama Player : ";
             getline(cin, nama);
-            cout << "Rank        : ";
+            cout << "-> Rank        : ";
             getline(cin, rank);
 
             if (nama == "" || rank == "") {
-                cout << "Nama dan rank tidak boleh kosong." << endl;
+                cout << "[!] Nama dan Rank Tidak Boleh Kosong." << endl;
             } else if (searchPlayer(L, nama) != NULL) {
-                cout << "Player sudah ada!" << endl;
+                cout << "[!] Player Sudah Ada!" << endl;
             } else {
                 addPlayer(L, createPlayer(nama, rank));
-                cout << "Player berhasil ditambahkan." << endl;
+                cout << "[!] Player berhasil Ditambahkan." << endl;
             }
         } else if (pilihan == "2" || pilihan == "4" || pilihan == "6" ||
                    pilihan == "7" || pilihan == "9" || pilihan == "11") {
             string namaPlayer;
-            cout << "Nama player : ";
+            cout << "-> Nama Player : ";
             getline(cin, namaPlayer);
             adrPlayer p = searchPlayer(L, namaPlayer);
 
             if (p == NULL) {
-                cout << "Player tidak ditemukan." << endl;
+                cout << "[!] Player Tidak Ditemukan." << endl;
             } else if (pilihan == "2") {
                 if (countPokemon(p) >= 6) {
-                    cout << "Party sudah penuh (maksimal 6)." << endl;
+                    cout << "[!] Party Sudah Penuh (Maksimal 6)." << endl;
                 } else {
                     string nama, tipe;
                     int level = 0;
-                    cout << "Nama pokemon : ";
+                    cout << "-> Nama Pokemon : ";
                     getline(cin, nama);
-                    cout << "Tipe         : ";
+                    cout << "-> Tipe         : ";
                     getline(cin, tipe);
-                    cout << "Level        : ";
+                    cout << "-> Level        : ";
                     cin >> level;
                     cin.clear();
                     cin.ignore(1000, '\n');
 
                     if (nama == "" || tipe == "") {
-                        cout << "Nama dan tipe tidak boleh kosong." << endl;
+                        cout << "[!] Nama dan Tipe Tidak Boleh Kosong." << endl;
                     } else if (level < 1 || level > 100) {
-                        cout << "Level harus angka 1-100." << endl;
+                        cout << "[!] Level Harus Angka 1-100." << endl;
                     } else if (searchPokemon(p, nama) != NULL) {
-                        cout << "Pokemon sudah ada di party!" << endl;
+                        cout << "[!] Pokemon Sudah Ada di Party!" << endl;
                     } else {
                         addPokemon(p, createPokemon(nama, tipe, level));
-                        cout << "Pokemon berhasil ditambahkan." << endl;
+                        cout << "[!] Pokemon Berhasil Ditambahkan." << endl;
                     }
                 }
             } else if (pilihan == "4") {
                 string nama;
-                cout << "Nama pokemon : ";
+                cout << "-> Nama Pokemon : ";
                 getline(cin, nama);
                 adrPokemon q = searchPokemon(p, nama);
                 if (q == NULL) {
-                    cout << "Pokemon tidak ditemukan." << endl;
+                    cout << "[!] Pokemon Tidak Ditemukan." << endl;
                 } else {
-                    cout << "Ditemukan: " << q->info.nama << " | "
+                    cout << "[!] Pokemon Ditemukan: " << q->info.nama << " | "
                          << q->info.tipe << " | Lv." << q->info.level << endl;
                 }
             } else if (pilihan == "6") {
                 string nama;
-                cout << "Nama pokemon : ";
+                cout << "-> Nama Pokemon : ";
                 getline(cin, nama);
                 if (searchPokemon(p, nama) == NULL) {
-                    cout << "Pokemon tidak ada di party." << endl;
+                    cout << "[!] Pokemon Tidak Ada di Party." << endl;
                 } else {
                     deletePokemon(p, nama);
-                    cout << "Pokemon dihapus." << endl;
+                    cout << "[!] Pokemon Dihapus." << endl;
                 }
             } else if (pilihan == "7") {
                 deletePlayer(L, namaPlayer);
-                cout << "Player dihapus." << endl;
+                cout << "[!] Player Dihapus." << endl;
             } else if (pilihan == "9") {
                 printPokemon(p);
             } else {
@@ -133,38 +145,38 @@ int main() {
             }
         } else if (pilihan == "3") {
             string nama;
-            cout << "Nama player : ";
+            cout << "-> Nama Player : ";
             getline(cin, nama);
             adrPlayer p = searchPlayer(L, nama);
 
             if (p == NULL) {
-                cout << "Player tidak ditemukan." << endl;
+                cout << "[!] Player Tidak Ditemukan." << endl;
             } else {
-                cout << "Ditemukan: " << p->info.nama
+                cout << "[!] Player Ditemukan: " << p->info.nama
                      << " (Rank: " << p->info.rank << ")" << endl;
             }
         } else if (pilihan == "5") {
             printAll(L);
         } else if (pilihan == "8") {
             printPlayer(L);
-            cout << "Total: " << countPlayer(L) << " player" << endl;
+            cout << "[!] Total: " << countPlayer(L) << " player" << endl;
         } else if (pilihan == "10") {
             string player1, player2, poke1, poke2;
-            cout << "Nama player 1    : ";
+            cout << "-> Nama Player 1    : ";
             getline(cin, player1);
-            cout << "Pokemon player 1 : ";
+            cout << "-> Pokemon Player 1 : ";
             getline(cin, poke1);
-            cout << "Nama player 2    : ";
+            cout << "-> Nama Player 2    : ";
             getline(cin, player2);
-            cout << "Pokemon player 2 : ";
+            cout << "-> Pokemon Player 2 : ";
             getline(cin, poke2);
             tradePokemon(searchPlayer(L, player1), poke1,
                          searchPlayer(L, player2), poke2);
         } else if (pilihan != "0") {
-            cout << "Pilihan tidak valid." << endl;
+            cout << "[!] Pilihan Tidak Valid." << endl;
         }
     }
 
-    cout << "Program selesai." << endl;
+    cout << "[!] Program Selesai." << endl;
     return 0;
 }

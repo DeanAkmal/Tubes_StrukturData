@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include "MLL.h"
 using namespace std;
@@ -162,7 +161,7 @@ void deleteAllPlayer(ListPlayer &L) {
 
 void printPlayer(ListPlayer L) {
     if(isEmptyPlayer(L)) {
-        cout << "Data Player Masih Kosong!" << endl;
+        cout << "[!] Data Player Masih Kosong!" << endl;
     }
     adrPlayer p = L.first;
     while(p != NULL) {
@@ -173,10 +172,10 @@ void printPlayer(ListPlayer L) {
 
 void printPokemon(adrPlayer p) {
     if(p == NULL) {
-        cout << "Player Tidak Ditemukan!" << endl;
+        cout << "[!} Player Tidak Ditemukan!" << endl;
     } else {
         if(isEmptyPokemon(p->party)) {
-            cout << "Party Player (" << p->info.nama  << ") Kosong!" << endl;
+            cout << "[!] Party Player (" << p->info.nama  << ") Kosong!" << endl;
         } else {
             adrPokemon q = p->party.first;
             while(q != NULL) {
@@ -189,7 +188,7 @@ void printPokemon(adrPlayer p) {
 
 void printAll(ListPlayer L) {
     if(isEmptyPlayer(L)) {
-        cout << "Data Masih Kosong." << endl;
+        cout << "[!] Data Masih Kosong." << endl;
     }
     adrPlayer p = L.first;
     while(p != NULL) {
@@ -201,23 +200,23 @@ void printAll(ListPlayer L) {
 
 void tradePokemon(adrPlayer p1, string nama1, adrPlayer p2, string nama2) {
     if (p1 == NULL || p2 == NULL) {
-        cout << "Player tidak ditemukan." << endl;
+        cout << "[!] Player tidak ditemukan." << endl;
     } else if (p1 == p2) {
-        cout << "Trade harus antara dua player berbeda." << endl;
+        cout << "[!} Trade Harus Antara Dua Player Berbeda." << endl;
     } else {
         adrPokemon q1 = searchPokemon(p1, nama1);
         adrPokemon q2 = searchPokemon(p2, nama2);
 
         if (q1 == NULL || q2 == NULL) {
-            cout << "Pokemon tidak ditemukan." << endl;
+            cout << "[!] Pokemon Tidak Ditemukan." << endl;
         } else if (nama1 != nama2 && (searchPokemon(p1, nama2) != NULL ||
                                       searchPokemon(p2, nama1) != NULL)) {
-            cout << "Trade gagal, akan ada Pokemon ganda di party." << endl;
+            cout << "[!] Trade Gagal, Akan Ada Pokemon Kembar di Party." << endl;
         } else {
             infotypePokemon temp = q1->info; // simpan data pokemon 1
             q1->info = q2->info;             // pokemon 1 diisi data pokemon 2
             q2->info = temp;                 // pokemon 2 diisi data dari temp
-            cout << "Trade berhasil." << endl;
+            cout << "[!] Trade Berhasil." << endl;
         }
     }
 }
