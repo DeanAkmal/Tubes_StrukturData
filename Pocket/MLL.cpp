@@ -1,6 +1,7 @@
 #include <iostream>
 #include "MLL.h"
 using namespace std;
+
 void createListPlayer(ListPlayer &L) {
     L.first = NULL;
     L.last = NULL;
@@ -213,15 +214,14 @@ void tradePokemon(adrPlayer p1, string nama1, adrPlayer p2, string nama2) {
                                       searchPokemon(p2, nama1) != NULL)) {
             cout << "[!] Trade Gagal, Akan Ada Pokemon Kembar di Party." << endl;
         } else {
-            infotypePokemon temp = q1->info; // simpan data pokemon 1
-            q1->info = q2->info;             // pokemon 1 diisi data pokemon 2
-            q2->info = temp;                 // pokemon 2 diisi data dari temp
+            infotypePokemon temp = q1->info;
+            q1->info = q2->info;
+            q2->info = temp;
             cout << "[!] Trade Berhasil." << endl;
         }
     }
 }
 
-// Selection sort: level tinggi ke rendah
 void sortPokemonByLevel(adrPlayer p) {
     if (p != NULL) {
         adrPokemon i = p->party.first;
@@ -242,6 +242,31 @@ void sortPokemonByLevel(adrPlayer p) {
             i = i->next;
         }
     }
+}
+
+void updatePlayer(ListPlayer L, string nama, string namaBaru, string rankBaru) {
+    adrPlayer p = searchPlayer(L, nama);
+    if (p == NULL) {
+        cout << "Player " << nama << " tidak ditemukan" << endl;
+        return;
+    }
+    p->info.nama = namaBaru;
+    p->info.rank = rankBaru;
+}
+
+void updatePokemon(adrPlayer p, string nama, string namaBaru, string tipeBaru, int levelBaru) {
+    if (p == NULL) {
+        cout << "Player tidak ditemukan" << endl;
+        return;
+    }
+    adrPokemon q = searchPokemon(p, nama);
+    if (q == NULL) {
+        cout << "Pokemon " << nama << " tidak ditemukan" << endl;
+        return;
+    }
+    q->info.nama = namaBaru;
+    q->info.tipe = tipeBaru;
+    q->info.level = levelBaru;
 }
 
 
